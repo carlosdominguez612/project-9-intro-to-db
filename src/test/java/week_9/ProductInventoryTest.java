@@ -65,60 +65,49 @@ public class ProductInventoryTest {
     
     
     private void deleteTestData() {
-        try (Connection con = DriverManager.getConnection(testDatabaseURL)) {
+        try (Connection con = DriverManager.getConnection(testDatabaseURL);
+             Statement statement = con.createStatement() ) {
+
             String sql = "DELETE FROM inventory";
-            Statement statement = con.createStatement();
             statement.execute(sql);
-            
-            statement.close();
-            con.close();
-            
+
         } catch (SQLException e) {
             fail("SQLException deleting data from test database." + e.getMessage());
         }
-        
     }
     
-    
-    
+
     private void addTestData() {
-        try (Connection con = DriverManager.getConnection(testDatabaseURL)) {
-            String sql = "INSERT INTO inventory (name, quantity) values (?, ?)";
-            
-            PreparedStatement statement = con.prepareStatement(sql);
+        String sql = "INSERT INTO inventory (name, quantity) values (?, ?)";
+
+        try (Connection con = DriverManager.getConnection(testDatabaseURL);
+             PreparedStatement statement = con.prepareStatement(sql)) {
             
             for (String[] data : example) {
-                
                 statement.setString(1, data[0]);
                 statement.setInt(2, Integer.parseInt(data[1]));
                 statement.execute();
             }
-            
-            statement.close();
-           
-            
+
         } catch (SQLException e) {
             fail("SQLException adding data to test database." + e.getMessage());
         }
     }
    
-    
-    
+
     @Test(timeout = TIMEOUT)
-    public void testTestDatabaseAndTableExists() throws Exception {
+    public void testTestDatabaseAndTableExists() {
         testTableExists(testDatabaseURL);
     }
-    
-    
+
     
     @Test(timeout = TIMEOUT)
-    public void testTestDevelopmentDatabaseAndTableExists() throws Exception {
+    public void testTestDevelopmentDatabaseAndTableExists()  {
         testTableExists(developmentDatabaseURL);
     }
+
     
-    
-    
-    public void testTableExists(String dbURL) throws Exception {
+    public void testTableExists(String dbURL)  {
         
         try (Connection conn = DriverManager.getConnection(dbURL);
             Statement statement = conn.createStatement() ) {
@@ -137,10 +126,10 @@ public class ProductInventoryTest {
             assertFalse("The database should only contain two columns, name and quantity.", rs.next());   // No more columns.
             
             assertEquals("The first column's name should be 'name'", "name", productNameCol.toLowerCase());
-            assertEquals("The first column's type should be 'text'", "text", productNameType.toLowerCase());
+            assertEquals("The first column's type should be 'TEXT'", "text", productNameType.toLowerCase());
     
             assertEquals("The second column's name should be 'quantity'", "quantity", quantityCol.toLowerCase());
-            assertEquals("The second column's type should be 'integer'", "integer", quantityType.toLowerCase());
+            assertEquals("The second column's type should be 'INTEGER'", "integer", quantityType.toLowerCase());
     
     
         } catch (SQLException e) {
@@ -170,7 +159,7 @@ public class ProductInventoryTest {
                 startSearch = out.indexOf(data, startSearch);
                 assertTrue("Displaying all data; with example data: \n" + sortedDataString +
                                 "\nthe program printed \n" + out +
-                                "\nMake sure you print all the data, name then quantity, sorted by product name, in alphabetical order",
+                                "\nMake sure you print all the data, name followed by quantity, sorted by product name, in alphabetical order",
                         startSearch != -1);
             }
         }
@@ -189,7 +178,7 @@ public class ProductInventoryTest {
         String out = PrintUtils.resetStandardOut();
     
         String expectedErrorMessage = "Product already in database";
-        assertTrue("If user tries to add a duplicate product, print this message: " + expectedErrorMessage, out.contains(expectedErrorMessage));
+        assertTrue("If user tries to add a duplicate product, print this exact message: " + expectedErrorMessage, out.contains(expectedErrorMessage));
     }
     
     
@@ -299,15 +288,14 @@ public class ProductInventoryTest {
         
     }
     
-    
-    
+
     @Test(timeout = TIMEOUT)
     public void testEditNonExistentProduct() {
-        
+
         mockNameQuantity("Velociraptor", 64);
         productInventoryProgram.editProductQuantity();
         checkDatabase(exampleSorted);  // no edits made
-        
+
     }
     
     
@@ -324,8 +312,7 @@ public class ProductInventoryTest {
         String expectedErrorMessage = "Product to edit not found";
         assertTrue("If user tries to edit a product that is not in the database, print this message: " + expectedErrorMessage, out.contains(expectedErrorMessage));
     }
-  
-    
+
     
     @Test(timeout = TIMEOUT)
     public void testDeleteProduct() {
@@ -401,12 +388,10 @@ public class ProductInventoryTest {
     
         String expectedErrorMessage = "Product to delete not found";
         assertTrue("If user tries to delete a product that is not in the database, print this message: " + expectedErrorMessage, out.contains(expectedErrorMessage));
-    
-    
+
     }
     
-    
-    
+
     /* ****** Helper methods for checking the database **** */
     
     // Provide mock return values from stringInput and intInput
@@ -457,7 +442,7 @@ public class ProductInventoryTest {
             
             assertEquals("Name column data does not match actual data", expected[rowCounter][0], name);
             assertEquals("Quantity column data does not match actual data", Integer.parseInt(expected[rowCounter][1]), quantity);
-            
+
         }
     }
     

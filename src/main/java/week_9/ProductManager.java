@@ -6,13 +6,14 @@ class ProductManager {
     
     ProductDB database;
     
-    private String menu = "" +
+    private final String menu = "" +
             "1. Show all products\n" +
             "2. Add a product\n" +
             "3. Edit a product's quantity\n" +
             "4. Delete a product\n" +
             "9. Quit";
-    
+
+
     public static void main(String[] args) {
         ProductManager productManager = new ProductManager();
         productManager.start();
@@ -29,30 +30,25 @@ class ProductManager {
         
         int choice;
         
-        do {
+        while (true) {
+
             System.out.println(menu);
             choice = positiveIntInput("Enter choice");
-            
-            switch (choice) {
-                case 1:
-                    showAll();
-                    break;
-                case 2:
-                    addProduct();
-                    break;
-                case 3:
-                    editProductQuantity();
-                    break;
-                case 4:
-                    deleteProduct();
-                    break;
-                case 9:
-                    break;
-                default:
-                    System.out.println("Invalid choice, please try again");
+
+            if (choice == 1) {
+                showAll();
+            } else if (choice == 2) {
+                addProduct();
+            } else if (choice == 3) {
+                editProductQuantity();
+            } else if (choice == 4) {
+                deleteProduct();
+            } else if (choice == 9) {
+                break;   // end the loop
+            } else {
+                System.out.println("Invalid choice, please try again");
             }
-            
-        } while (choice != 9);
+        }
     }
     
     
