@@ -47,9 +47,6 @@
     </build>
 
 
-    <properties>
-        <powermock.version>2.0.7</powermock.version>
-    </properties>
 
     <dependencies>
 
@@ -76,26 +73,11 @@
             <scope>test</scope>
         </dependency>
 
-
-
-        <!-- EasyMock is a mocking framework. PowerMock is an extension that works with EasyMock.
-        Used for creating pretend objects that we can pre-configure their behavior and return values, useful in testing to avoid having to completely set up a program -->
+        <!--  Mockito provides fake user input.      -->
         <dependency>
-            <groupId>org.easymock</groupId>
-            <artifactId>easymock</artifactId>
-            <version>3.4</version>
-        </dependency>
-
-        <dependency>
-            <groupId>org.powermock</groupId>
-            <artifactId>powermock-module-junit4</artifactId>
-            <version>${powermock.version}</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
-            <groupId>org.powermock</groupId>
-            <artifactId>powermock-api-easymock</artifactId>
-            <version>${powermock.version}</version>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-inline</artifactId>
+            <version>3.8.0</version>
             <scope>test</scope>
         </dependency>
 

@@ -3,22 +3,16 @@ package week_9;
 import input.InputUtils;
 import org.junit.Before;
 import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.powermock.core.classloader.annotations.PrepareForTest;
-import org.powermock.modules.junit4.PowerMockRunner;
+import org.mockito.MockedStatic;
 import test_utils.PrintUtils;
 
 import java.sql.*;
 import java.util.ArrayList;
 
 import static junit.framework.TestCase.*;
-import static org.easymock.EasyMock.anyString;
-import static org.easymock.EasyMock.expect;
-import static org.powermock.api.easymock.PowerMock.mockStatic;
-import static org.powermock.api.easymock.PowerMock.replay;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mockStatic;
 
-@RunWith(PowerMockRunner.class)  // Needed for PowerMock to record method calls
-@PrepareForTest(InputUtils.class)   // To enable InputUtils to be mocked
 public class ProductInventoryTest {
     
     private static final int TIMEOUT = 10000;
@@ -171,249 +165,337 @@ public class ProductInventoryTest {
     public void testAddNewDuplicateProductShowErrorMessage() {
     
         PrintUtils.catchStandardOut();
-        
-        mockNameQuantity("Aardvark", 1400);
-        productInventoryProgram.addProduct();
-        
-        String out = PrintUtils.resetStandardOut();
-    
-        String expectedErrorMessage = "Product already in database";
-        assertTrue("If user tries to add a duplicate product, print this exact message: " + expectedErrorMessage, out.contains(expectedErrorMessage));
+
+        try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
+
+            mockInputUtil.when(() -> InputUtils.intInput(anyString()))
+                    .thenReturn(1400);
+
+            mockInputUtil.when(() -> InputUtils.stringInput(anyString()))
+                    .thenReturn("Aardvark");
+
+
+            productInventoryProgram.addProduct();
+
+            String out = PrintUtils.resetStandardOut();
+
+            String expectedErrorMessage = "Product already in database";
+            assertTrue("If user tries to add a duplicate product, print this exact message: " + expectedErrorMessage, out.contains(expectedErrorMessage));
+
+        }
     }
     
     
     
     @Test(timeout = TIMEOUT)
     public void testAddNewDuplicateProduct() {
-        
-        mockNameQuantity("Hedgehog", 400);
-        
-        productInventoryProgram.addProduct();
-        
-        // Check the database
-        
-        String[][] examplePlusNew = {
-                {"Aardvark", "200"},
-                {"Badger", "300"},
-                {"Hedgehog", "400"},
-                {"Leopard", "100"}
-        };
-        
-        checkDatabase(examplePlusNew);   // Contains assert statements
-        
-        mockNameQuantity("Hedgehog", 1400);
-        
-        productInventoryProgram.addProduct();
-        
-        checkDatabase(examplePlusNew);   // Database should not change, Hedgehog quantity should still be 400
-        
+
+        try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
+//
+            mockInputUtil.when(() -> InputUtils.intInput(anyString()))
+                    .thenReturn(400)
+                    .thenReturn(100000);
+
+            mockInputUtil.when(() -> InputUtils.stringInput(anyString()))
+                    .thenReturn("Hedgehog")
+                    .thenReturn("Hedgehog")
+                    .thenThrow(new RuntimeException());
+
+
+//            mockNameQuantity("Hedgehog", 400);
+
+            productInventoryProgram.addProduct();
+
+            // Check the database
+
+            String[][] examplePlusNew = {
+                    {"Aardvark", "200"},
+                    {"Badger", "300"},
+                    {"Hedgehog", "400"},
+                    {"Leopard", "100"}
+            };
+
+            checkDatabase(examplePlusNew);   // Contains assert statements
+
+          //  mockNameQuantity("Hedgehog", 1400);
+
+            productInventoryProgram.addProduct();
+
+            checkDatabase(examplePlusNew);   // Database should not change, Hedgehog quantity should still be 400
+        }
     }
     
     
     
    @Test(timeout = TIMEOUT)
     public void testAddNewProduct() {
-    
-        PrintUtils.catchStandardOut();
-    
-        mockNameQuantity("Hedgehog", 400);
-        
-        productInventoryProgram.addProduct();
-        
-        String out = PrintUtils.resetStandardOut();
-    
-        String unexpectedErrorMessage = "Product already in database";
-        assertFalse("If user adds a new product, don't print an error message: ", out.contains(unexpectedErrorMessage));
-        
-        // Check the database
-        
-        String[][] examplePlusNew = {
-                {"Aardvark", "200"},
-                {"Badger", "300"},
-                {"Hedgehog", "400"},
-                {"Leopard", "100"}
-        };
-        
-        checkDatabase(examplePlusNew);   // Contains assert statements
-        
-        // Expect to add 100 Velociraptors
-        mockNameQuantity("Velociraptor", 100);
-        
-        productInventoryProgram.addProduct();
-        
-        String[][] examplePlusAnotherNew = {
-                {"Aardvark", "200"},
-                {"Badger", "300"},
-                {"Hedgehog", "400"},
-                {"Leopard", "100"},
-                {"Velociraptor", "100"},
-        };
-        
-        checkDatabase(examplePlusAnotherNew);
-        
+
+       try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
+
+           mockInputUtil.when(() -> InputUtils.stringInput(anyString()))
+                   .thenReturn("Hedgehog")       // new product 1
+                   .thenReturn("Velociraptor");    // new product 2
+
+           mockInputUtil.when(() -> InputUtils.intInput(anyString()))
+                   .thenReturn(400)   // new quantity 1
+                   .thenReturn(100);    // new quantity 2
+
+
+           PrintUtils.catchStandardOut();
+
+//           mockNameQuantity("Hedgehog", 400);
+
+           productInventoryProgram.addProduct();
+
+           String out = PrintUtils.resetStandardOut();
+
+           String unexpectedErrorMessage = "Product already in database";
+           assertFalse("If user adds a new product, don't print an error message: ", out.contains(unexpectedErrorMessage));
+
+           // Check the database
+
+           String[][] examplePlusNew = {
+                   {"Aardvark", "200"},
+                   {"Badger", "300"},
+                   {"Hedgehog", "400"},
+                   {"Leopard", "100"}
+           };
+
+           checkDatabase(examplePlusNew);   // Contains assert statements
+
+           // Expect to add 100 Velociraptors
+//           mockNameQuantity("Velociraptor", 100);
+
+           productInventoryProgram.addProduct();
+
+           String[][] examplePlusAnotherNew = {
+                   {"Aardvark", "200"},
+                   {"Badger", "300"},
+                   {"Hedgehog", "400"},
+                   {"Leopard", "100"},
+                   {"Velociraptor", "100"},
+           };
+
+           checkDatabase(examplePlusAnotherNew);
+       }
     }
   
     
     
     @Test(timeout = TIMEOUT)
-    public void testEditProduct() {
-    
-        mockNameQuantity("Aardvark", 400);
-        
-        productInventoryProgram.editProductQuantity();
-        
-        // Check the database
-        
-        String[][] exampleWithEdit = {
-                {"Aardvark", "400"},
-                {"Badger", "300"},
-                {"Leopard", "100"}
-        };
-        
-        checkDatabase(exampleWithEdit);
-        
-        
-        mockNameQuantity("Aardvark", 32);
-        productInventoryProgram.editProductQuantity();
-        
-        // Check the database
-        
-        String[][] exampleWithEdit2 = {
-                {"Aardvark", "32"},
-                {"Badger", "300"},
-                {"Leopard", "100"}
-        };
-        
-        checkDatabase(exampleWithEdit2);
-        
+    public void testEditProduct() throws Exception {
+
+
+        try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
+//
+            mockInputUtil.when(() -> InputUtils.intInput(anyString()))
+                    .thenReturn(400)
+                    .thenReturn(32);
+
+            mockInputUtil.when(() -> InputUtils.stringInput(anyString()))
+                    .thenReturn("Aardvark")
+                    .thenReturn("Aardvark");
+
+//        mockNameQuantity("Aardvark", 400);
+
+            productInventoryProgram.editProductQuantity();
+
+            // Check the database
+
+            String[][] exampleWithEdit = {
+                    {"Aardvark", "400"},
+                    {"Badger", "300"},
+                    {"Leopard", "100"}
+            };
+
+            checkDatabase(exampleWithEdit);
+
+
+//        mockNameQuantity("Aardvark", 32);
+            productInventoryProgram.editProductQuantity();
+
+            // Check the database
+
+            String[][] exampleWithEdit2 = {
+                    {"Aardvark", "32"},
+                    {"Badger", "300"},
+                    {"Leopard", "100"}
+            };
+
+            checkDatabase(exampleWithEdit2);
+        }
     }
     
 
     @Test(timeout = TIMEOUT)
     public void testEditNonExistentProduct() {
 
-        mockNameQuantity("Velociraptor", 64);
-        productInventoryProgram.editProductQuantity();
-        checkDatabase(exampleSorted);  // no edits made
+        try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
+//
+            mockInputUtil.when(() -> InputUtils.intInput(anyString()))
+                    .thenReturn(64);
+
+            mockInputUtil.when(() -> InputUtils.stringInput(anyString()))
+                    .thenReturn("Velociraptor");
+
+//            mockNameQuantity("Velociraptor", 64);
+            productInventoryProgram.editProductQuantity();
+            checkDatabase(exampleSorted);  // no edits made
+        }
 
     }
     
     
     @Test(timeout = TIMEOUT)
     public void testEditNonExistentProductShowsErrorMessage() {
-        
-        PrintUtils.catchStandardOut();
-        
-        mockNameQuantity("Velociraptor", 64);
-        productInventoryProgram.editProductQuantity();
-        
-        String out = PrintUtils.resetStandardOut();
-    
-        String expectedErrorMessage = "Product to edit not found";
-        assertTrue("If user tries to edit a product that is not in the database, print this message: " + expectedErrorMessage, out.contains(expectedErrorMessage));
+
+        try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
+//
+            mockInputUtil.when(() -> InputUtils.intInput(anyString()))
+                    .thenReturn(64);
+
+            mockInputUtil.when(() -> InputUtils.stringInput(anyString()))
+                    .thenReturn("Velociraptor");
+
+            PrintUtils.catchStandardOut();
+
+//            mockNameQuantity("Velociraptor", 64);
+            productInventoryProgram.editProductQuantity();
+
+            String out = PrintUtils.resetStandardOut();
+
+            String expectedErrorMessage = "Product to edit not found";
+            assertTrue("If user tries to edit a product that is not in the database, print this message: " + expectedErrorMessage, out.contains(expectedErrorMessage));
+        }
     }
 
     
     @Test(timeout = TIMEOUT)
     public void testDeleteProduct() {
         
-        mockName("Badger");
-        
-        productInventoryProgram.deleteProduct();
-        
-        // Check the database
-        
-        String[][] exampleDeleted = {
-                {"Aardvark", "200"},
-                {"Leopard", "100"}
-        };
-        
-        checkDatabase(exampleDeleted);
-        
-        mockName("Aardvark");
-        
-        productInventoryProgram.deleteProduct();
-        
-        String[][] exampleDeleteAnother = {
-                {"Leopard", "100"},
-        };
-        
-        checkDatabase(exampleDeleteAnother);
-        
-        // delete final item
-        
-        mockName("Leopard");
-        
-        productInventoryProgram.deleteProduct();
-        
-        String[][] exampleDeleteLast = {
-            
-        };
-        
-        checkDatabase(exampleDeleteLast);
-        
-        // Delete from empty database, should not error
-        
-        mockName("Squirrel");
-        
-        productInventoryProgram.deleteProduct();
-        
-        checkDatabase(exampleDeleteLast);
+
+        try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
+
+            mockInputUtil.when(() -> InputUtils.stringInput(anyString()))
+                    .thenReturn("Badger")
+                    .thenReturn("Aardvark")
+                    .thenReturn("Leopard")
+                    .thenReturn("Squirrel");  // delete from empty database
+
+            productInventoryProgram.deleteProduct();
+
+            // Check the database
+
+            String[][] exampleDeleted = {
+                    {"Aardvark", "200"},
+                    {"Leopard", "100"}
+            };
+
+            checkDatabase(exampleDeleted);
+
+//        mockName("Aardvark");
+
+            productInventoryProgram.deleteProduct();
+
+            String[][] exampleDeleteAnother = {
+                    {"Leopard", "100"},
+            };
+
+            checkDatabase(exampleDeleteAnother);
+
+            // delete final item
+
+//        mockName("Leopard");
+
+            productInventoryProgram.deleteProduct();
+
+            String[][] exampleDeleteLast = {
+
+            };
+
+            checkDatabase(exampleDeleteLast);
+
+            // Delete from empty database, should not error
+
+//        mockName("Squirrel");
+
+            productInventoryProgram.deleteProduct();
+
+            checkDatabase(exampleDeleteLast);
+        }
     }
     
     
     
     @Test(timeout = TIMEOUT)
     public void testDeleteNonExistentProduct() {
-        
-        mockName("Owl");
-        
-        productInventoryProgram.deleteProduct();
-        
-        // Check the database. Data should be the same.
-        checkDatabase(exampleSorted);
-        
+
+        try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
+
+            mockInputUtil.when(() -> InputUtils.stringInput(anyString()))
+                    .thenReturn("Owl");
+
+            productInventoryProgram.deleteProduct();
+
+            // Check the database. Data should be the same.
+            checkDatabase(exampleSorted);
+        }
+
     }
     
     
     @Test(timeout = TIMEOUT)
     public void testDeleteNonExistentProductShowsErrorMessage() {
-    
-        PrintUtils.catchStandardOut();
-    
-        mockName("Owl");
-        productInventoryProgram.deleteProduct();
-    
-        String out = PrintUtils.resetStandardOut();
-    
-        String expectedErrorMessage = "Product to delete not found";
-        assertTrue("If user tries to delete a product that is not in the database, print this message: " + expectedErrorMessage, out.contains(expectedErrorMessage));
 
+        try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
+
+            mockInputUtil.when(() -> InputUtils.stringInput(anyString()))
+                    .thenReturn("Owl");
+
+            PrintUtils.catchStandardOut();
+
+            productInventoryProgram.deleteProduct();
+
+            String out = PrintUtils.resetStandardOut();
+
+            String expectedErrorMessage = "Product to delete not found";
+            assertTrue("If user tries to delete a product that is not in the database, print this message: " + expectedErrorMessage, out.contains(expectedErrorMessage));
+
+        }
     }
     
 
-    /* ****** Helper methods for checking the database **** */
-    
+
     // Provide mock return values from stringInput and intInput
     
-    private void mockNameQuantity(String name, int quantity) {
-        mockStatic(InputUtils.class);
-        expect(InputUtils.stringInput(anyString())).andReturn(name);
-        expect(InputUtils.intInput(anyString())).andReturn(quantity);
-        expect(InputUtils.positiveIntInput(anyString())).andReturn(quantity);
-        replay(InputUtils.class);
-    }
-    
-    
-    private void mockName(String name) {
-        mockStatic(InputUtils.class);
-        expect(InputUtils.stringInput(anyString())).andReturn(name);
-        replay(InputUtils.class);
-    }
-    
-    
+//    private void mockNameQuantity(String name, int quantity) throws Exception {
+//
+//        try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
+//
+//            mockInputUtil.when( () -> InputUtils.intInput(anyString()))
+//                    .thenReturn(quantity);
+//
+//            mockInputUtil.when( () -> InputUtils.positiveIntInput(anyString()))
+//                    .thenReturn(quantity);
+//
+//            mockInputUtil.when( () -> InputUtils.stringInput(anyString()))
+//                    .thenReturn(name);
+//
+//        }
+//    }
+//
+//
+//    private void mockName(String name) {
+//        try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
+//            mockInputUtil.when( () -> InputUtils.stringInput(anyString()))
+//                    .thenReturn(name);
+//        }
+//    }
+
+
     private void checkDatabase(String[][] expected) {
-        
+
+        // Verify database contains same data as expected. Data provided as a 2d array
         DBContents dbContents = null;
         
         try (Connection con = DriverManager.getConnection(testDatabaseURL);
