@@ -96,13 +96,14 @@ Your other methods, `addProduct()`, `editProductQuantity()` and `deleteProduct()
 
 What type of object will getAllData() return? Could you create a new Product class? One Product object can contain information about one product from the database? These could be stored in a list?
 
-### Showing all Products, showAll()
+### Showing all Products, fetchAll()
 
-Write and call a new method in ProductDB.java to get all the product data. Sort your data by name, in alphabetical order.  Display product names, followed by quantity.
+Write and call a new method called `fetchAll()` in ProductDB.java to get all the product data. Sort your data by name, in alphabetical order.  
+Display product names, followed by quantity.
 
-Do **not** return a ResultSet from ProductDB.java. Return a List, or something that showAll() can easily use to display all products.
+Do **not** return a ResultSet from ProductDB.java. Return a List, or something that fetchAll() can easily use to display all products.
 
-`showAll()` and the method in ProductDB should not require any user input.
+`fetchAll()` and the method in ProductDB should not require any user input.
 
 ## Adding a Product, addProduct()
 
