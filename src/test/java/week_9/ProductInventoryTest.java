@@ -43,7 +43,7 @@ public class ProductInventoryTest {
     
     
     @Before
-    public void setUp() throws Exception {
+    public void setUp() {
         
         // Replace database with test DB
         DBConfig.db_url = testDatabaseURL;
@@ -191,7 +191,7 @@ public class ProductInventoryTest {
     public void testAddNewDuplicateProduct() {
 
         try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
-//
+
             mockInputUtil.when(() -> InputUtils.intInput(anyString()))
                     .thenReturn(400)
                     .thenReturn(100000);
@@ -201,8 +201,6 @@ public class ProductInventoryTest {
                     .thenReturn("Hedgehog")
                     .thenThrow(new RuntimeException());
 
-
-//            mockNameQuantity("Hedgehog", 400);
 
             productInventoryProgram.addProduct();
 
@@ -216,8 +214,6 @@ public class ProductInventoryTest {
             };
 
             checkDatabase(examplePlusNew);   // Contains assert statements
-
-          //  mockNameQuantity("Hedgehog", 1400);
 
             productInventoryProgram.addProduct();
 
@@ -243,8 +239,6 @@ public class ProductInventoryTest {
 
            PrintUtils.catchStandardOut();
 
-//           mockNameQuantity("Hedgehog", 400);
-
            productInventoryProgram.addProduct();
 
            String out = PrintUtils.resetStandardOut();
@@ -264,7 +258,6 @@ public class ProductInventoryTest {
            checkDatabase(examplePlusNew);   // Contains assert statements
 
            // Expect to add 100 Velociraptors
-//           mockNameQuantity("Velociraptor", 100);
 
            productInventoryProgram.addProduct();
 
@@ -283,11 +276,11 @@ public class ProductInventoryTest {
     
     
     @Test(timeout = TIMEOUT)
-    public void testEditProduct() throws Exception {
+    public void testEditProduct() {
 
 
         try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
-//
+
             mockInputUtil.when(() -> InputUtils.intInput(anyString()))
                     .thenReturn(400)
                     .thenReturn(32);
@@ -295,8 +288,6 @@ public class ProductInventoryTest {
             mockInputUtil.when(() -> InputUtils.stringInput(anyString()))
                     .thenReturn("Aardvark")
                     .thenReturn("Aardvark");
-
-//        mockNameQuantity("Aardvark", 400);
 
             productInventoryProgram.editProductQuantity();
 
@@ -310,8 +301,6 @@ public class ProductInventoryTest {
 
             checkDatabase(exampleWithEdit);
 
-
-//        mockNameQuantity("Aardvark", 32);
             productInventoryProgram.editProductQuantity();
 
             // Check the database
@@ -331,14 +320,13 @@ public class ProductInventoryTest {
     public void testEditNonExistentProduct() {
 
         try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
-//
+
             mockInputUtil.when(() -> InputUtils.intInput(anyString()))
                     .thenReturn(64);
 
             mockInputUtil.when(() -> InputUtils.stringInput(anyString()))
                     .thenReturn("Velociraptor");
 
-//            mockNameQuantity("Velociraptor", 64);
             productInventoryProgram.editProductQuantity();
             checkDatabase(exampleSorted);  // no edits made
         }
@@ -350,7 +338,7 @@ public class ProductInventoryTest {
     public void testEditNonExistentProductShowsErrorMessage() {
 
         try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
-//
+
             mockInputUtil.when(() -> InputUtils.intInput(anyString()))
                     .thenReturn(64);
 
@@ -359,7 +347,6 @@ public class ProductInventoryTest {
 
             PrintUtils.catchStandardOut();
 
-//            mockNameQuantity("Velociraptor", 64);
             productInventoryProgram.editProductQuantity();
 
             String out = PrintUtils.resetStandardOut();
@@ -393,8 +380,6 @@ public class ProductInventoryTest {
 
             checkDatabase(exampleDeleted);
 
-//        mockName("Aardvark");
-
             productInventoryProgram.deleteProduct();
 
             String[][] exampleDeleteAnother = {
@@ -405,8 +390,6 @@ public class ProductInventoryTest {
 
             // delete final item
 
-//        mockName("Leopard");
-
             productInventoryProgram.deleteProduct();
 
             String[][] exampleDeleteLast = {
@@ -416,8 +399,6 @@ public class ProductInventoryTest {
             checkDatabase(exampleDeleteLast);
 
             // Delete from empty database, should not error
-
-//        mockName("Squirrel");
 
             productInventoryProgram.deleteProduct();
 
@@ -463,34 +444,6 @@ public class ProductInventoryTest {
 
         }
     }
-    
-
-
-    // Provide mock return values from stringInput and intInput
-    
-//    private void mockNameQuantity(String name, int quantity) throws Exception {
-//
-//        try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
-//
-//            mockInputUtil.when( () -> InputUtils.intInput(anyString()))
-//                    .thenReturn(quantity);
-//
-//            mockInputUtil.when( () -> InputUtils.positiveIntInput(anyString()))
-//                    .thenReturn(quantity);
-//
-//            mockInputUtil.when( () -> InputUtils.stringInput(anyString()))
-//                    .thenReturn(name);
-//
-//        }
-//    }
-//
-//
-//    private void mockName(String name) {
-//        try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
-//            mockInputUtil.when( () -> InputUtils.stringInput(anyString()))
-//                    .thenReturn(name);
-//        }
-//    }
 
 
     private void checkDatabase(String[][] expected) {
