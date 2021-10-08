@@ -1,10 +1,10 @@
 package week_9;
 
-import static input.InputUtils.positiveIntInput;
+import static input.InputUtils.*;
 
 class ProductManager {
     
-    ProductDB database;
+    ProductDB database;    // TODO use this object to access instance methods in the ProductDB class
     
     private final String menu = "" +
             "1. Show all products\n" +
@@ -15,25 +15,28 @@ class ProductManager {
 
 
     public static void main(String[] args) {
+        // You do not need to modify this method.
         ProductManager productManager = new ProductManager();
         productManager.start();
     }
     
     
     public void start() {
+        // You do not need to modify this method.
         database = new ProductDB();
         showMenuDoAction();
     }
     
     
     private void showMenuDoAction() {
+        // You do not need to modify this method.
         
         int choice;
         
         while (true) {
 
             System.out.println(menu);
-            choice = positiveIntInput("Enter choice");
+            choice = intInput("Enter choice");
 
             if (choice == 1) {
                 showAll();
@@ -54,25 +57,33 @@ class ProductManager {
     
     protected void showAll() {
         // TODO write and call method in ProductDB to fetch all products, sorted by product name.
-        // TODO display all products
+        // TODO display all products neatly.
+
     }
     
     protected void addProduct() {
-        // TODO ask user for product name and quantity
+        // TODO ask user for product name and quantity. Use intInput, not positiveIntInput.
         // TODO write and call method in ProductDB to add this product
         // TODO Deal with product already existing in DB. Do not add another product with the same name.
+        //  If a product with this name is already in the database, display this message: "Product already in database"
+
     }
     
     protected void editProductQuantity() {
-        // TODO ask user which product to edit
-        // TODO write and call method in ProductDB to edit this product's quantity. Display confirmation message if product found and quantity edited.
-        // TODO Deal with product not existing in DB - do not make any edits, display helpful message to user
+        // TODO ask user for the name of the product to edit, and the new quantity. Use intInput, not positiveIntInput.
+        // TODO write and call method in ProductDB to edit this product's quantity.
+        //  Display confirmation message if product found and quantity edited.
+        // TODO Deal with product not existing in DB. If a product with the name given does not exist,
+        //  do not make any changes to the database, and display this message: "Product to edit not found"
+
     }
     
     protected void deleteProduct() {
         // TODO ask user for the name of a product to delete
         // TODO write and call method in ProductDB to delete this product's record from the database. Display confirmation message.
-        // TODO Deal with product not existing in DB - do not make any edits, display helpful message to user
+        // TODO Deal with product not existing in DB. If a product with the name given does not exist,
+        //  do not make any changes to the database, and display this message: "Product to delete not found"
+
     }
     
 }

@@ -14,6 +14,5 @@ package week_9;
 
 public class ProductDB {
 
-    // TODO add your code here
-
+    // TODO add methods here to work with the database.
 }
