@@ -7,6 +7,8 @@ The user will be able to view a list of all products, add a new product, change 
 
 You can either create your databases with code, or with the IntelliJ Database tool.
 
+The tests expect the test database to exist when they run, so it's recommend to creating both databases with the database tool before you start on the code. 
+
 You will need to create a database file called **products.db**.
 
 You will also need to create a test database called **products_test.db**
