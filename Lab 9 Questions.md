@@ -73,16 +73,16 @@ Use PreparedStatements for any operations that require data from variables.
 
 Create a command-line interface to 
 
-* view products
-* edit products
-* add new products
-* delete products 
+* View all products
+* Edit a product
+* Add a new product
+* Delete a product
 
 The ProductDB.java program already shows a menu and calls a different method for each of the user's choices.
 
-**All of your database interaction code should be in ProductDB**. Write methods in this class to read/write/edit/delete data in the database.
+**All of your database interaction code should be in ProductDB.java**. Write methods in this class to read/write/edit/delete data in the database.
 
-**All of your user input should be in ProductInventory**. Do not write any input statements in ProductDB.
+**All of your user input should be in ProductInventory.java**. Do not write any input statements in ProductDB.
 
 For example, in ProductInventory.showAll(), you'll have code that looks something like this,
 
@@ -103,10 +103,10 @@ What type of object will getAllData() return? Could you create a new Product cla
 Write and call a new method called `fetchAll()` in ProductDB.java to get all the product data. Sort your data by name, in alphabetical order.  
 Display product names, followed by quantity.
 
-Do **not** return a ResultSet from ProductDB.java. Return a List, or something that fetchAll() can easily use to display all products.
+Do **not** return a ResultSet from ProductDB.java. Return a List, or something that fetchAll() can easily use to display all products names and quantities.
 
-`fetchAll()` and the method in ProductDB should not require any user input.
-
+The `showAll()` method in ProductManager and the `fetchAll()` method in ProductDB should not use any user input. 
+ 
 ## Adding a Product, addProduct()
 
 Ask the user for the name, and the quantity. Use `stringInput` and `intInput`. 

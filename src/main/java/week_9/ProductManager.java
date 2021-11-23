@@ -57,7 +57,8 @@ class ProductManager {
     
     protected void showAll() {
         // TODO write and call method in ProductDB to fetch all products, sorted by product name.
-        // TODO display all products neatly.
+        // TODO display all product names and quantities neatly,
+        //  for example, display the name and quantity of one product per row.
 
     }
     
@@ -80,7 +81,8 @@ class ProductManager {
     
     protected void deleteProduct() {
         // TODO ask user for the name of a product to delete
-        // TODO write and call method in ProductDB to delete this product's record from the database. Display confirmation message.
+        // TODO write and call method in ProductDB to delete this product's record from the database.
+        //  Display a confirmation message.
         // TODO Deal with product not existing in DB. If a product with the name given does not exist,
         //  do not make any changes to the database, and display this message: "Product to delete not found"
 
