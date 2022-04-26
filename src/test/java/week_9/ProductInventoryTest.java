@@ -153,7 +153,9 @@ public class ProductInventoryTest {
                 startSearch = out.indexOf(data, startSearch);
                 assertTrue("Displaying all data; with example data: \n" + sortedDataString +
                                 "\nthe program printed \n" + out +
-                                "\nMake sure you print all the data, name followed by quantity, sorted by product name, in alphabetical order",
+                                "\nMake sure you print all the data, name followed by quantity, \n" +
+                                "sorted by product name, in alphabetical order\n" +
+                                "Remember your database can sort data.",
                         startSearch != -1);
             }
         }
@@ -182,6 +184,10 @@ public class ProductInventoryTest {
             String expectedErrorMessage = "Product already in database";
             assertTrue("If user tries to add a duplicate product, print this exact message: " + expectedErrorMessage, out.contains(expectedErrorMessage));
 
+        }
+
+        catch(Exception e) {
+            fail("Only ask for the input requested.\n" + e);
         }
     }
     
@@ -218,6 +224,10 @@ public class ProductInventoryTest {
             productInventoryProgram.addProduct();
 
             checkDatabase(examplePlusNew);   // Database should not change, Hedgehog quantity should still be 400
+        }
+
+        catch(Exception e) {
+            fail("Only ask for the input requested.\n" + e);
         }
     }
     
@@ -271,13 +281,16 @@ public class ProductInventoryTest {
 
            checkDatabase(examplePlusAnotherNew);
        }
+
+       catch(Exception e) {
+           fail("Only ask for the input requested.\n" + e);
+       }
     }
   
     
     
     @Test(timeout = TIMEOUT)
     public void testEditProduct() {
-
 
         try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
 
@@ -288,6 +301,11 @@ public class ProductInventoryTest {
             mockInputUtil.when(() -> InputUtils.stringInput(anyString()))
                     .thenReturn("Aardvark")
                     .thenReturn("Aardvark");
+
+            // in case student adds an "are you sure" check
+            mockInputUtil.when( () -> InputUtils.yesNoInput(anyString()))
+                    .thenReturn(true);
+
 
             productInventoryProgram.editProductQuantity();
 
@@ -313,6 +331,10 @@ public class ProductInventoryTest {
 
             checkDatabase(exampleWithEdit2);
         }
+
+        catch(Exception e) {
+            fail("Only ask for the input requested.\n" + e);
+        }
     }
     
 
@@ -327,8 +349,16 @@ public class ProductInventoryTest {
             mockInputUtil.when(() -> InputUtils.stringInput(anyString()))
                     .thenReturn("Velociraptor");
 
+            // in case student adds an "are you sure" check
+            mockInputUtil.when( () -> InputUtils.yesNoInput(anyString()))
+                    .thenReturn(true);
+
             productInventoryProgram.editProductQuantity();
             checkDatabase(exampleSorted);  // no edits made
+        }
+
+        catch(Exception e) {
+            fail("Only ask for the input requested.\n" + e);
         }
 
     }
@@ -345,6 +375,10 @@ public class ProductInventoryTest {
             mockInputUtil.when(() -> InputUtils.stringInput(anyString()))
                     .thenReturn("Velociraptor");
 
+            // in case student adds an "are you sure" check
+            mockInputUtil.when( () -> InputUtils.yesNoInput(anyString()))
+                    .thenReturn(true);
+
             PrintUtils.catchStandardOut();
 
             productInventoryProgram.editProductQuantity();
@@ -354,12 +388,15 @@ public class ProductInventoryTest {
             String expectedErrorMessage = "Product to edit not found";
             assertTrue("If user tries to edit a product that is not in the database, print this message: " + expectedErrorMessage, out.contains(expectedErrorMessage));
         }
+
+        catch(Exception e) {
+            fail("Only ask for the input requested.\n" + e);
+        }
     }
 
     
     @Test(timeout = TIMEOUT)
     public void testDeleteProduct() {
-        
 
         try (MockedStatic<InputUtils> mockInputUtil = mockStatic(InputUtils.class)) {
 
@@ -368,6 +405,10 @@ public class ProductInventoryTest {
                     .thenReturn("Aardvark")
                     .thenReturn("Leopard")
                     .thenReturn("Squirrel");  // delete from empty database
+
+            // in case student adds an "are you sure" check
+            mockInputUtil.when( () -> InputUtils.yesNoInput(anyString()))
+                    .thenReturn(true);
 
             productInventoryProgram.deleteProduct();
 
@@ -403,6 +444,11 @@ public class ProductInventoryTest {
             productInventoryProgram.deleteProduct();
 
             checkDatabase(exampleDeleteLast);
+
+        }
+
+        catch(Exception e) {
+            fail("Only ask for the input requested.\n" + e);
         }
     }
     
@@ -416,10 +462,18 @@ public class ProductInventoryTest {
             mockInputUtil.when(() -> InputUtils.stringInput(anyString()))
                     .thenReturn("Owl");
 
+            // in case student adds an "are you sure" check
+            mockInputUtil.when( () -> InputUtils.yesNoInput(anyString()))
+                    .thenReturn(true);
+
             productInventoryProgram.deleteProduct();
 
             // Check the database. Data should be the same.
             checkDatabase(exampleSorted);
+        }
+
+        catch(Exception e) {
+            fail("Only ask for the input requested.\n" + e);
         }
 
     }
@@ -433,6 +487,10 @@ public class ProductInventoryTest {
             mockInputUtil.when(() -> InputUtils.stringInput(anyString()))
                     .thenReturn("Owl");
 
+            // in case student adds an "are you sure" check
+            mockInputUtil.when( () -> InputUtils.yesNoInput(anyString()))
+                    .thenReturn(true);
+
             PrintUtils.catchStandardOut();
 
             productInventoryProgram.deleteProduct();
@@ -443,6 +501,11 @@ public class ProductInventoryTest {
             assertTrue("If user tries to delete a product that is not in the database, print this message: " + expectedErrorMessage, out.contains(expectedErrorMessage));
 
         }
+
+        catch(Exception e) {
+            fail("Only ask for the input requested.\n" + e);
+        }
+
     }
 
 
@@ -499,7 +562,7 @@ public class ProductInventoryTest {
     }
     
     
-    class DBContents {
+    static class DBContents {
         
         ArrayList<String> names;
         ArrayList<Integer> quantities;
