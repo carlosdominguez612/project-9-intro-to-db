@@ -58,7 +58,8 @@ class ProductManager {
     protected void showAll() {
         // TODO write and call method in ProductDB to fetch all products, sorted by product name.
         // TODO display all product names and quantities neatly,
-        //  for example, display the name and quantity of one product per row.
+        //  For each product, display the name first, then the quantity.
+        //  For example, display the name, then quantity, of one product per line.
 
     }
     
@@ -66,25 +67,31 @@ class ProductManager {
         // TODO ask user for product name and quantity. Use intInput, not positiveIntInput.
         // TODO write and call method in ProductDB to add this product
         // TODO Deal with product already existing in DB. Do not add another product with the same name.
-        //  If a product with this name is already in the database, display this message: "Product already in database"
+        //  If a product with this name is already in the database,
+        //  display this exact message: "Product already in database"
 
     }
     
     protected void editProductQuantity() {
-        // TODO ask user for the name of the product to edit, and the new quantity. Use intInput, not positiveIntInput.
+        // TODO ask user for the name of the product to edit, and the new quantity.
+        //  Use intInput, not positiveIntInput.
         // TODO write and call method in ProductDB to edit this product's quantity.
         //  Display confirmation message if product found and quantity edited.
-        // TODO Deal with product not existing in DB. If a product with the name given does not exist,
-        //  do not make any changes to the database, and display this message: "Product to edit not found"
+
+        // TODO handle product not existing in DB. If a product with the name given does not exist,
+        //  do not make any changes to the database, and display
+        //  this exact message: "Product to edit not found"
 
     }
     
     protected void deleteProduct() {
-        // TODO ask user for the name of a product to delete
+        // TODO ask user for the name of a product to delete.
         // TODO write and call method in ProductDB to delete this product's record from the database.
         //  Display a confirmation message.
-        // TODO Deal with product not existing in DB. If a product with the name given does not exist,
-        //  do not make any changes to the database, and display this message: "Product to delete not found"
+
+        // TODO handle product not existing in DB. If a product with the name given does not exist,
+        //  do not make any changes to the database, and display
+        //  this exact message: "Product to delete not found"
 
     }
     
