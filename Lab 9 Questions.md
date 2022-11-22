@@ -67,7 +67,7 @@ Use PreparedStatements for any operations that require data from variables.
 
 **All of your database interaction code should be in ProductDB**. Write methods in this class to read/write/edit/delete data in the database.
 
-**All of your user input should be in ProductInventory**. Do not write any input statements in ProductDB.
+**All of your user input should be in ProductManager**. Do not write any input statements in ProductDB.
 
 ### User Interface setup
 
@@ -82,9 +82,9 @@ The ProductDB.java program already shows a menu and calls a different method for
 
 **All of your database interaction code should be in ProductDB.java**. Write methods in this class to read/write/edit/delete data in the database.
 
-**All of your user input should be in ProductInventory.java**. Do not write any input statements in ProductDB.
+**All of your user input should be in ProductManager.java**. Do not write any input statements in ProductDB.
 
-For example, in ProductInventory.showAll(), you'll have code that looks something like this,
+For example, in ProductManager.showAll(), you'll have code that looks something like this,
 
 ```
 protected void showAll() {
