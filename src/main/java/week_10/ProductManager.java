@@ -1,4 +1,4 @@
-package week_9;
+package week_10;
 
 import static input.InputUtils.*;
 

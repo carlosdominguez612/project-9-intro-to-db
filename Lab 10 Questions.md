@@ -1,4 +1,4 @@
-## Lab 9: Command Line Database Programs: Product Inventory Manager   
+## Lab 10: Command Line Database Programs: Product Inventory Manager   
 
 Write an application to manage a database of product inventory items and the quantity of each item.
 The user will be able to view a list of all products, add a new product, change the quantity of any product, and delete a product.

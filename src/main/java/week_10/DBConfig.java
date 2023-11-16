@@ -1,4 +1,4 @@
-package week_9;
+package week_10;
 
 
 public class DBConfig {
@@ -19,7 +19,7 @@ public class DBConfig {
     * except making sure that the products.db and the products_test.db
     * databases exist before the code, or the tests, run.
     *
-    * See instructions in the Lab 9 Questions.md file for creating the databases.
+    * See instructions in the Lab 10 Questions.md file for creating the databases.
     *
     * */
 
