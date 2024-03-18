@@ -4,11 +4,9 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>Java_Auto_Grader_10</groupId>
-    <artifactId>Java_Auto_Grader_10</artifactId>
+    <groupId>Java_Auto_Grader_9</groupId>
+    <artifactId>Java_Auto_Grader_9</artifactId>
     <version>1.0-SNAPSHOT</version>
-
-
 
     <build>
         <plugins>
@@ -16,8 +14,8 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
-                    <source>14</source>
-                    <target>14</target>
+                    <source>16</source>
+                    <target>16</target>
                 </configuration>
             </plugin>
 
