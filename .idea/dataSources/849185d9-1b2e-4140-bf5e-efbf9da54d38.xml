@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <dataSource name="products">
-  <database-model serializer="dbm" dbms="SQLITE" family-id="SQLITE" format-version="4.49">
+  <database-model serializer="dbm" dbms="SQLITE" family-id="SQLITE" format-version="4.53">
     <root id="1"/>
     <collation id="2" parent="1" name="BINARY"/>
     <collation id="3" parent="1" name="NOCASE"/>
@@ -13,12 +13,12 @@
       <System>1</System>
     </table>
     <column id="8" parent="6" name="name">
-      <DasType>text|0s</DasType>
       <Position>1</Position>
+      <StoredType>text|0s</StoredType>
     </column>
     <column id="9" parent="6" name="quantity">
-      <DasType>integer|0s</DasType>
       <Position>2</Position>
+      <StoredType>integer|0s</StoredType>
     </column>
     <index id="10" parent="6" name="sqlite_autoindex_inventory_1">
       <ColNames>name</ColNames>
@@ -30,24 +30,24 @@
       <UnderlyingIndexName>sqlite_autoindex_inventory_1</UnderlyingIndexName>
     </key>
     <column id="12" parent="7" name="type">
-      <DasType>text|0s</DasType>
       <Position>1</Position>
+      <StoredType>text|0s</StoredType>
     </column>
     <column id="13" parent="7" name="name">
-      <DasType>text|0s</DasType>
       <Position>2</Position>
+      <StoredType>text|0s</StoredType>
     </column>
     <column id="14" parent="7" name="tbl_name">
-      <DasType>text|0s</DasType>
       <Position>3</Position>
+      <StoredType>text|0s</StoredType>
     </column>
     <column id="15" parent="7" name="rootpage">
-      <DasType>int|0s</DasType>
       <Position>4</Position>
+      <StoredType>int|0s</StoredType>
     </column>
     <column id="16" parent="7" name="sql">
-      <DasType>text|0s</DasType>
       <Position>5</Position>
+      <StoredType>text|0s</StoredType>
     </column>
   </database-model>
 </dataSource>
