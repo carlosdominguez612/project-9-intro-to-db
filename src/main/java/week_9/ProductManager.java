@@ -112,7 +112,7 @@ class ProductManager {
             // If a product with the name given does not exist,
             //  do not make any changes to the database, and display
             //  this exact message: "Product to edit not found"
-            System.out.println("Product to edit not found");
+            System.out.println("Product to edit not found"); //todo fix?
         }
 
     }
@@ -140,7 +140,7 @@ class ProductManager {
             //  do not make any changes to the database, and display
             //  this exact message: "Product to delete not found"
         } else {
-            System.out.println("Product to delete not found");
+            System.out.println("Product to delete not found"); //todo fix?
         }
 
     }
