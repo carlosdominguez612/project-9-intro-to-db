@@ -1,10 +1,12 @@
 package week_9;
 
+import java.util.List;
+
 import static input.InputUtils.*;
 
 class ProductManager {
     
-    ProductDB database;    // TODO use this object to access instance methods in the ProductDB class
+    ProductDB database; //object to access instance methods in the ProductDB class
     
     private final String menu = "" +
             "1. Show all products\n" +
@@ -56,42 +58,90 @@ class ProductManager {
     
     
     protected void showAll() {
-        // TODO write and call method in ProductDB to fetch all products, sorted by product name.
-        // TODO display all product names and quantities neatly,
-        //  For each product, display the name first, then the quantity.
-        //  For example, display the name, then quantity, of one product per line.
+
+        // call method in ProductDB to fetch all products, sorted by product name.
+        List<Product> listOfProducts = database.fetchAll();
+
+        if (listOfProducts == null) {
+            System.out.println("No products found");
+        } else {
+            for (Product product : listOfProducts) {
+                System.out.println(product);
+            }
+        }
 
     }
     
     protected void addProduct() {
-        // TODO ask user for product name and quantity. Use intInput, not positiveIntInput.
-        // TODO write and call method in ProductDB to add this product
-        // TODO Deal with product already existing in DB. Do not add another product with the same name.
-        //  If a product with this name is already in the database,
-        //  display this exact message: "Product already in database"
+
+        // ask user for product name and quantity. Use intInput, not positiveIntInput.
+        String newProductName = stringInput("Enter product name you want to add");
+        int newProductQuantity = intInput("Enter product quantity");
+
+        // call method in ProductDB to add this product
+        Product newProduct = new Product(newProductName, newProductQuantity);
+        boolean wasProductAdded = database.addProductDB(newProduct);
+
+        if (wasProductAdded) {
+            System.out.println("Product added");
+
+            //  If a product with this name is already in the database,
+            //  display this exact message: "Product already in database"
+        } else {
+            System.out.println("Product already in database");
+        }
 
     }
     
     protected void editProductQuantity() {
-        // TODO ask user for the name of the product to edit, and the new quantity.
-        //  Use intInput, not positiveIntInput.
-        // TODO write and call method in ProductDB to edit this product's quantity.
-        //  Display confirmation message if product found and quantity edited.
 
-        // TODO handle product not existing in DB. If a product with the name given does not exist,
-        //  do not make any changes to the database, and display
-        //  this exact message: "Product to edit not found"
+        // ask user for the name of the product to edit, and the new quantity.
+        //  Use intInput, not positiveIntInput.
+        String updateProductName = stringInput("Enter product name you want to edit");
+        int updateProductQuantity = intInput("Enter new product quantity");
+
+        // call method in ProductDB to edit this product's quantity.
+        Product updateProduct = new Product(updateProductName, updateProductQuantity);
+        boolean wasProductAdded = database.editProductQuantity(updateProduct);
+
+        //  Display confirmation message if product found and quantity edited.
+        if (wasProductAdded) {
+            System.out.println("Product quantity was edited");
+        } else {
+
+            // If a product with the name given does not exist,
+            //  do not make any changes to the database, and display
+            //  this exact message: "Product to edit not found"
+            System.out.println("Product to edit not found");
+        }
 
     }
     
     protected void deleteProduct() {
-        // TODO ask user for the name of a product to delete.
-        // TODO write and call method in ProductDB to delete this product's record from the database.
-        //  Display a confirmation message.
 
-        // TODO handle product not existing in DB. If a product with the name given does not exist,
-        //  do not make any changes to the database, and display
-        //  this exact message: "Product to delete not found"
+        System.out.println("Products you can delete: ");
+
+        List<Product> listOfProducts = database.fetchAll();
+        for (Product product : listOfProducts) {
+            System.out.println(product);
+        }
+
+        // ask user for the name of a product to delete.
+        String deleteProductName = stringInput("Enter product name you want to delete");
+
+        // call method in ProductDB to delete this product's record from the database.
+        boolean isDeleted = database.deleteProduct(deleteProductName);
+
+        //  Display a confirmation message.
+        if (isDeleted) {
+            System.out.println("Product deleted");
+
+            // If a product with the name given does not exist,
+            //  do not make any changes to the database, and display
+            //  this exact message: "Product to delete not found"
+        } else {
+            System.out.println("Product to delete not found");
+        }
 
     }
     
