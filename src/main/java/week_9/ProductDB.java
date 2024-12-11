@@ -91,10 +91,19 @@ public class ProductDB {
 
             preparedStatement.setInt(1, product.getQuantity());
             preparedStatement.setString(2, product.getName());
-            preparedStatement.execute();
+            /*executeUpdate() will return the row count (1 or more) if a row changed,
+            * or it will return 0 if nothing changed. Storing that value into int variable
+            * so it can be used in if statement*/
+            int executed = preparedStatement.executeUpdate();
 
             // return true if SQL Update executes
-            return true;
+            if (executed >= 1) {
+                return true;
+            } else {
+                return false;
+            }
+
+
 
         } catch (SQLException e) {
 //            System.out.println("Error updating product " + product);
@@ -114,8 +123,17 @@ public class ProductDB {
         PreparedStatement preparedStatement = connection.prepareStatement(deleteProductSQL)) {
 
             preparedStatement.setString(1, productName);
-            preparedStatement.execute();
-            return true;
+            /*executeUpdate() will return the row count (1 or more) if a row changed,
+             * or it will return 0 if nothing changed. Storing that value into int variable
+             * so it can be used in if statement*/
+            int executed = preparedStatement.executeUpdate();
+
+            // return true if SQL Delete executes
+            if (executed >= 1) {
+                return true;
+            } else {
+                return false;
+            }
 
         } catch (SQLException e) {
             //System.out.println("Product to delete not found");
